@@ -1202,7 +1202,8 @@
       window.open(`https://wa.me/9647506377337?text=${text}`, '_blank', 'noopener');
     });
 
-    renderLang('ckb');
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    renderLang(DATA[urlLang] ? urlLang : 'ckb');
   </script>
 </body>
 </html>
