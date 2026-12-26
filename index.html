@@ -3,398 +3,878 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>کلینیکی ددانی نیما | Nima Dental Clinic — Erbil</title>
-  <meta name="description" content="کلینیکی ددانی نیما لە هەولێر (شەقامی ٤٠ مەتری) — ٤.٩ ئەستێرە بە زیاتر لە ٢٢٩ هەڵسەنگاندن. زەردەخەنەی هۆڵیوود، چاندنی ددان، ڕاستکردنەوە و سپیکردنەوەی ددان.">
+  <title>کلینیکی ددانی نیما | Nima Dental Studio — Erbil</title>
+  <meta name="description" content="کلینیکی ددانی نیما لە هەولێر (شەقامی ٤٠ مەتری) — ستۆدیۆی پزیشکی و جوانکاریی دیجیتاڵی ددان. ٤.٩ ئەستێرە بە ٢٢٩+ هەڵسەنگاندن.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f9fb;
+      --obsidian: #070b12;
+      --obsidian-2: #0d1420;
+      --obsidian-card: rgba(17, 25, 39, 0.72);
+      --ivory: #f6f5f1;
       --surface: #ffffff;
-      --navy: #0a2540;
-      --teal: #0d9488;
-      --teal-dark: #0f766e;
-      --teal-soft: #ccfbf1;
-      --gold: #f59e0b;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: #dbe7ee;
+      --ink: #0b111e;
+      --muted: #586477;
+      --muted-dark: #9ba8bc;
+      --accent: #14b8a6;
+      --accent-glow: rgba(20, 184, 166, 0.28);
+      --champagne: #d6b881;
       --whatsapp: #16a34a;
-      --danger: #dc2626;
-      --radius: 18px;
+      --danger: #e11d48;
+      --border-light: rgba(15, 23, 42, 0.08);
+      --border-dark: rgba(255, 255, 255, 0.1);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+      background: var(--ivory);
       color: var(--ink);
-      line-height: 1.7;
+      line-height: 1.65;
+      text-align: start;
+      overflow-x: hidden;
+    }
+    html[lang="en"] body {
+      font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    }
+    .serif-accent {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
     }
 
-    :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
-    .container { inline-size: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
+    p { text-wrap: pretty; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    /* Top Bar */
-    .top-strip {
-      background: var(--navy);
-      color: #e2e8f0;
-      font-size: 0.86rem;
-      padding-block: 0.5rem;
+    .container {
+      inline-size: min(1240px, calc(100% - 2.25rem));
+      margin-inline: auto;
     }
-    .top-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
+
+    /* Floating Glassmorphic Pill Navbar (2026 Framer Style) */
+    .nav-shell {
+      position: fixed;
+      inset-block-start: 1rem;
+      inset-inline: 0;
+      z-index: 60;
+      pointer-events: none;
     }
-    .lang-switch {
-      display: inline-flex;
-      background: rgba(255,255,255,0.1);
-      padding: 0.2rem;
+    .nav-pill {
+      pointer-events: auto;
+      inline-size: min(1200px, calc(100% - 1.5rem));
+      margin-inline: auto;
+      background: rgba(9, 14, 24, 0.78);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 999px;
-      gap: 0.2rem;
-    }
-    .lang-btn {
-      border: 0;
-      background: transparent;
-      color: #cbd5e1;
-      font: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .lang-btn[aria-pressed="true"] {
-      background: var(--teal);
-      color: #fff;
-    }
-
-    /* Header */
-    .site-header {
-      position: sticky;
-      inset-block-start: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
-      border-block-end: 1px solid var(--border);
-    }
-    .header-inner {
+      padding: 0.55rem 0.75rem 0.55rem 1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      padding-block: 0.85rem;
+      gap: 0.85rem;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
       text-decoration: none;
-      color: var(--navy);
-    }
-    .brand-icon {
-      inline-size: 2.7rem;
-      block-size: 2.7rem;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--teal), #0284c7);
       color: #fff;
+    }
+    .brand-mark {
+      inline-size: 2.35rem;
+      block-size: 2.35rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #0ea5e9);
       display: grid;
       place-items: center;
-      font-size: 1.35rem;
+      color: #041318;
+      box-shadow: 0 0 24px var(--accent-glow);
+      flex-shrink: 0;
     }
-    .brand-name { font-weight: 900; font-size: 1.22rem; display: block; line-height: 1.15; }
-    .brand-sub { font-size: 0.76rem; color: var(--teal-dark); font-weight: 700; }
+    .brand-text strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--champagne);
+      letter-spacing: 0.04em;
+    }
 
-    .nav-links {
+    .nav-menu {
       display: flex;
-      gap: 1.3rem;
+      align-items: center;
+      gap: 1.4rem;
       list-style: none;
       margin: 0;
       padding: 0;
     }
-    .nav-links a {
+    .nav-menu a {
+      color: #cbd5e1;
       text-decoration: none;
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.18s ease;
     }
-    .nav-links a:hover { color: var(--teal-dark); }
+    .nav-menu a:hover { color: #fff; }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .lang-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 0.18rem;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: #94a3b8;
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.28rem 0.62rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: #fff;
+      color: var(--obsidian);
+    }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      padding: 0.72rem 1.25rem;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.92rem;
+      gap: 0.5rem;
+      padding: 0.7rem 1.3rem;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
       text-decoration: none;
-      border: 0;
+      border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease;
     }
-    .btn-teal { background: var(--teal); color: #fff; box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25); }
-    .btn-teal:hover { background: var(--teal-dark); }
-    .btn-wa { background: var(--whatsapp); color: #fff; }
-    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
-
-    /* Hero */
-    .hero {
-      background: radial-gradient(circle at 20% 20%, rgba(13, 148, 136, 0.22), transparent 45%),
-                  linear-gradient(135deg, #07192d, var(--navy));
+    .btn:hover { transform: translateY(-1px); }
+    .btn-glow {
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
       color: #fff;
-      padding-block: clamp(2.8rem, 5.5vw, 4.75rem);
+      box-shadow: 0 10px 28px rgba(20, 184, 166, 0.35);
     }
+    .btn-ivory {
+      background: #fff;
+      color: var(--obsidian);
+    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+    }
+    .btn-dark {
+      background: var(--obsidian);
+      color: #fff;
+    }
+
+    /* Architectural Dark Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(ellipse 65% 55% at 75% 18%, rgba(20, 184, 166, 0.22), transparent),
+        radial-gradient(ellipse 55% 50% at 15% 85%, rgba(214, 184, 129, 0.14), transparent),
+        var(--obsidian);
+      color: #fff;
+      padding-block: clamp(6.75rem, 10vw, 8.75rem) clamp(3.5rem, 6vw, 5.5rem);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 82%);
+      pointer-events: none;
+    }
+
     .hero-grid {
+      position: relative;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 2.25rem;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: clamp(2rem, 4.5vw, 3.75rem);
       align-items: center;
     }
-    .rating-pill {
+    .verified-chip {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #fde68a;
-      padding: 0.38rem 0.95rem;
+      gap: 0.55rem;
+      padding: 0.38rem 0.9rem;
       border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 800;
-      margin-block-end: 1rem;
+      background: rgba(214, 184, 129, 0.12);
+      border: 1px solid rgba(214, 184, 129, 0.35);
+      color: #f3dfb6;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-block-end: 1.25rem;
     }
     .hero h1 {
-      font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem);
-      line-height: 1.24;
-      margin: 0 0 1rem;
+      font-size: clamp(2.15rem, 1.4rem + 2.7vw, 3.75rem);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      margin: 0 0 1.2rem;
+      font-weight: 700;
     }
-    .hero h1 span { color: #5eead4; }
-    .hero p { color: #cbd5e1; font-size: 1.05rem; margin: 0 0 1.65rem; max-inline-size: 56ch; }
+    .hero h1 .highlight {
+      background: linear-gradient(120deg, #5eead4, #f3dfb6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-lead {
+      color: var(--muted-dark);
+      font-size: clamp(1rem, 0.95rem + 0.25vw, 1.14rem);
+      max-inline-size: 54ch;
+      margin: 0 0 2rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-block-end: 2.4rem;
+    }
 
-    .stats-row {
+    .kpi-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1rem;
-      margin-block-start: 1.75rem;
-      padding-block-start: 1.35rem;
-      border-block-start: 1px solid rgba(255,255,255,0.12);
+      padding-block-start: 1.6rem;
+      border-block-start: 1px solid var(--border-dark);
     }
-    .stat-v { font-size: 1.5rem; font-weight: 900; color: #5eead4; line-height: 1.2; }
-    .stat-l { font-size: 0.82rem; color: #94a3b8; }
+    .kpi-num {
+      font-size: clamp(1.45rem, 1.15rem + 1vw, 2rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+    }
+    .kpi-lbl {
+      font-size: 0.8rem;
+      color: var(--muted-dark);
+    }
 
-    /* Booking Card */
-    .booking-card {
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 22px;
-      padding: 1.65rem;
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.32);
+    /* Editorial Hero Visual Stack */
+    .hero-visual {
+      position: relative;
     }
-    .booking-card h2 { margin: 0 0 0.35rem; font-size: 1.28rem; color: var(--navy); }
-    .field { margin-block-end: 0.85rem; }
-    .field label { display: block; font-weight: 700; font-size: 0.86rem; margin-block-end: 0.25rem; }
-    .field input, .field select {
+    .studio-frame {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 4 / 4.4;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+    }
+    .studio-frame img {
       inline-size: 100%;
-      padding: 0.68rem 0.85rem;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      font: inherit;
-      background: #fff;
+      block-size: 100%;
+      object-fit: cover;
+      display: block;
     }
-    .err { display: none; color: var(--danger); font-size: 0.8rem; font-weight: 700; margin-block-start: 0.25rem; }
-    :is(input, select):is(:user-invalid, .user-invalid-fallback) { border-color: var(--danger); background: #fef2f2; }
-    :is(input, select):is(:user-invalid, .user-invalid-fallback) + .err { display: block; }
+    .studio-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 1.5rem;
+      background: linear-gradient(to top, rgba(7, 11, 18, 0.92) 10%, rgba(7, 11, 18, 0.4) 65%, transparent);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .floating-review {
+      position: absolute;
+      inset-block-start: 1.25rem;
+      inset-inline-start: -1rem;
+      background: rgba(13, 20, 32, 0.84);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.85rem 1.1rem;
+      border-radius: 18px;
+      max-inline-size: 250px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
 
-    /* Services */
-    .section { padding-block: clamp(3rem, 5.5vw, 4.5rem); }
-    .section-white { background: var(--surface); }
-    .sec-head { text-align: center; max-inline-size: 650px; margin: 0 auto 2.25rem; }
-    .sec-head h2 { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.25rem); color: var(--navy); margin: 0 0 0.5rem; }
+    /* Bento Services Grid */
+    .section {
+      padding-block: clamp(4rem, 7vw, 6.25rem);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.25rem;
+      margin-block-end: 2.75rem;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0f766e;
+      margin-block-end: 0.45rem;
+    }
+    .section-head h2 {
+      font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.65rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0;
+      max-inline-size: 22ch;
+    }
 
-    .services-grid {
+    .bento-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      grid-template-columns: repeat(12, 1fr);
       gap: 1.25rem;
     }
-    .svc-card {
+    .bento-card {
+      grid-column: span 4;
       background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.45rem;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 1.65rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(10, 37, 64, 0.04);
+      gap: 1.25rem;
+      box-shadow: 0 10px 30px rgba(11, 17, 30, 0.04);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      overflow: hidden;
+      position: relative;
     }
-    .svc-icon {
-      inline-size: 2.8rem;
-      block-size: 2.8rem;
-      border-radius: 12px;
-      background: var(--teal-soft);
-      color: var(--teal-dark);
+    .bento-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 48px rgba(11, 17, 30, 0.09);
+    }
+    .bento-featured {
+      grid-column: span 8;
+      background: var(--obsidian);
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      padding: 0;
+    }
+    .bento-featured-copy {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .bento-featured-img {
+      min-block-size: 260px;
+    }
+    .bento-featured-img img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .icon-ring {
+      inline-size: 2.85rem;
+      block-size: 2.85rem;
+      border-radius: 14px;
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+      color: #0f766e;
       display: grid;
       place-items: center;
-      font-size: 1.35rem;
-      margin-block-end: 0.85rem;
+    }
+    .bento-card h3 {
+      margin: 0.85rem 0 0.45rem;
+      font-size: 1.22rem;
+      letter-spacing: -0.01em;
+    }
+    .bento-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .bento-featured p { color: var(--muted-dark); }
+    .link-arrow {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0f766e;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .bento-featured .link-arrow { color: #5eead4; }
+
+    /* Interactive Before/After Digital Smile Slider */
+    .smile-studio {
+      background: var(--obsidian);
+      color: #fff;
+      border-radius: 34px;
+      padding: clamp(2rem, 4.5vw, 3.5rem);
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(1.75rem, 4vw, 3.25rem);
+      align-items: center;
+    }
+    .compare-stage {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 16 / 11;
+      user-select: none;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .compare-stage img {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .img-before {
+      filter: sepia(0.38) saturate(0.72) brightness(0.86) contrast(0.95);
+    }
+    .img-after-wrap {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 50%);
+    }
+    .img-after-wrap img {
+      filter: saturate(1.08) brightness(1.06) contrast(1.04);
+    }
+    .compare-line {
+      position: absolute;
+      inset-block: 0;
+      left: 50%;
+      inline-size: 2px;
+      background: #fff;
+      box-shadow: 0 0 16px rgba(0,0,0,0.6);
+      pointer-events: none;
+    }
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--obsidian);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      pointer-events: none;
+    }
+    .compare-range {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      margin: 0;
+    }
+    .stage-tag {
+      position: absolute;
+      inset-block-end: 0.85rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(7, 11, 18, 0.76);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    .tag-before { left: 0.85rem; }
+    .tag-after { right: 0.85rem; background: rgba(20, 184, 166, 0.88); }
+
+    /* Modern Split Appointment + Live Google Map */
+    .booking-split {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+    .form-panel {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: clamp(1.65rem, 3.5vw, 2.5rem);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 20px 50px rgba(11, 17, 30, 0.06);
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .field { margin-block-end: 1rem; }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-block-end: 0.35rem;
+      color: var(--ink);
+    }
+    .field input, .field select {
+      inline-size: 100%;
+      padding: 0.78rem 0.95rem;
+      border-radius: 12px;
+      border: 1.5px solid #dce2ec;
+      background: #fafbfc;
+      font: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .field input:focus, .field select:focus {
+      background: #fff;
+      border-color: var(--accent);
+      outline: none;
+    }
+    .err {
+      display: none;
+      color: var(--danger);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-block-start: 0.28rem;
+    }
+    :is(input, select):is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--danger);
+      background: #fff1f2;
+    }
+    :is(input, select):is(:user-invalid, .user-invalid-fallback) + .err {
+      display: block;
     }
 
-    /* Location & Hours */
-    .info-grid {
+    .map-panel {
+      background: var(--obsidian);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .map-frame {
+      inline-size: 100%;
+      min-block-size: 270px;
+      flex: 1;
+      border: 0;
+      filter: contrast(1.04);
+    }
+    .map-meta {
+      padding: 1.6rem;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.85rem;
+    }
+
+    /* Verified Google Reviews Strip */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 1.25rem;
     }
-    .info-box {
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
+    .rev-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
       padding: 1.5rem;
     }
+    .stars { color: #f59e0b; letter-spacing: 0.1em; font-size: 0.95rem; }
 
-    .wa-fab {
+    .wa-floating {
       position: fixed;
-      inset-block-end: 1.25rem;
-      inset-inline-end: 1.25rem;
-      z-index: 50;
-      background: var(--whatsapp);
+      inset-block-end: 1.35rem;
+      inset-inline-end: 1.35rem;
+      z-index: 55;
+      background: #16a34a;
       color: #fff;
       text-decoration: none;
-      font-weight: 800;
-      padding: 0.8rem 1.2rem;
+      padding: 0.82rem 1.25rem;
       border-radius: 999px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 16px 36px rgba(22, 163, 74, 0.38);
     }
 
     .site-footer {
-      background: var(--navy);
-      color: #94a3b8;
-      padding-block: 2rem;
-      text-align: center;
-      font-size: 0.9rem;
+      background: var(--obsidian);
+      color: var(--muted-dark);
+      padding-block: 2.75rem;
+      font-size: 0.88rem;
+      border-block-start: 1px solid var(--border-dark);
     }
 
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+    /* Modern Scroll-Driven Entry Reveal (Progressive Enhancement) */
+    @media (prefers-reduced-motion: no-preference) {
+      @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        @keyframes card-rise {
+          from { opacity: 0; transform: translateY(26px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .bento-card, .rev-card {
+          animation: card-rise auto ease-out backwards;
+          animation-timeline: view();
+          animation-range: entry 8% cover 28%;
+        }
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .smile-studio, .booking-split, .bento-featured {
+        grid-template-columns: 1fr;
+      }
+      .bento-card, .bento-featured { grid-column: span 12; }
+      .nav-menu { display: none; }
+      .floating-review { position: static; margin-block-end: 1rem; max-inline-size: 100%; }
+      .field-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="top-strip">
-    <div class="container top-inner">
-      <span id="t_topLoc">📍 هەولێر، شەقامی ٤٠ مەتری • پەیوەندی: 0750 637 7337</span>
-      <div class="lang-switch" role="group" aria-label="Language Switcher">
-        <button type="button" class="lang-btn" data-lang="ckb" aria-pressed="true">کوردی</button>
-        <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">العربية</button>
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
-      </div>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="container header-inner">
+  <!-- Floating Glassmorphic Navbar -->
+  <header class="nav-shell">
+    <div class="nav-pill">
       <a href="#top" class="brand">
-        <span class="brand-icon" aria-hidden="true">🦷</span>
-        <span>
-          <span class="brand-name" id="t_brandName">کلینیکی ددانی نیما</span>
-          <span class="brand-sub" id="t_brandSub">Nima Dental Clinic • Erbil</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.2 0-6 2.1-6 5.6 0 2.3.9 4.1 1.5 6.4.5 2 1.1 5 2.4 5 1.1 0 1.4-2.8 2.1-2.8s1 2.8 2.1 2.8c1.3 0 1.9-3 2.4-5 .6-2.3 1.5-4.1 1.5-6.4C18 5.1 15.2 3 12 3Z"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong id="t_brand">کلینیکی ددانی نیما</strong>
+          <span id="t_sub">NIMA DENTAL STUDIO • ERBIL</span>
         </span>
       </a>
 
       <nav aria-label="Primary">
-        <ul class="nav-links">
-          <li><a href="#services" id="t_navServices">خزمەتگوزارییەکان</a></li>
-          <li><a href="#booking" id="t_navBooking">حجزکردنی نۆرە</a></li>
-          <li><a href="#location" id="t_navLocation">ناونیشان و کاتەکان</a></li>
+        <ul class="nav-menu">
+          <li><a href="#treatments" id="t_nav1">چارەسەرەکان</a></li>
+          <li><a href="#transformation" id="t_nav2">پێش و دوای جوانکاری</a></li>
+          <li><a href="#reviews" id="t_nav3">دەنگی نەخۆشەکان</a></li>
+          <li><a href="#booking" id="t_nav4">حجزکردنی نۆرە</a></li>
         </ul>
       </nav>
 
-      <a class="btn btn-wa" href="https://wa.me/9647506377337" target="_blank" rel="noopener" id="t_headerWa">
-        💬 نۆرە بگرە لە واتسئەپ
-      </a>
+      <div class="nav-controls">
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="ckb" aria-pressed="true">کوردی</button>
+          <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">عربي</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="#booking" class="btn btn-glow" style="padding:0.52rem 1.05rem;font-size:0.82rem;" id="t_navCta">نۆرە بگرە</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
+    <!-- Luxury Architectural Dark Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="rating-pill" id="t_ratingPill">★ 4.9 لە Google Maps (زیاتر لە ٢٢٩ هەڵسەنگاندنی ڕاستەقینە)</div>
-          <h1 id="t_heroTitle">زەردەخەنەیەکی تەندروست و سەرنجڕاکێش لە <span>کلینیکی ددانی نیما</span></h1>
-          <p id="t_heroDesc">
-            بە نوێترین ئامێری پزیشکیی دیجیتاڵی و ستافێکی پسپۆڕ لە شاری هەولێر، چارەسەری بێ ئازار، چاندنی ددان و زەردەخەنەی هۆڵیوود پێشکەش دەکەین بە بەرزترین ستانداردی پاکوخاوێنی.
-          </p>
-          <div style="display:flex;flex-wrap:wrap;gap:0.8rem;">
-            <a href="#booking" class="btn btn-teal" id="t_heroCta1">📅 نۆرەی ئۆنلاین بگرە</a>
-            <a href="tel:+9647506377337" class="btn btn-outline" id="t_heroCta2">📞 0750 637 7337</a>
+          <div class="verified-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.1L22 9.2l-5 4.8 1.2 6.9L12 17.7 5.8 20.9 7 14 2 9.2l7.1-1.1L12 2z"/></svg>
+            <span id="t_badge">4.9 لە Google Maps • ٢٢٩+ هەڵسەنگاندنی پشتڕاستکراوە لە هەولێر</span>
           </div>
 
-          <div class="stats-row">
-            <div><div class="stat-v">4.9 ★</div><div class="stat-l" id="t_stat1">متمانەی چارەخوازان</div></div>
-            <div><div class="stat-v">229+</div><div class="stat-l" id="t_stat2">پێداچوونەوەی گووگڵ</div></div>
-            <div><div class="stat-v">100%</div><div class="stat-l" id="t_stat3">تەعقیم و ئامێری مۆدێرن</div></div>
+          <h1 id="t_heroH1">هونەری دیزاینی زەردەخەنە و پزیشکیی ددانی دیجیتاڵی لە <span class="highlight">نیما ستۆدیۆ</span></h1>
+
+          <p class="hero-lead" id="t_heroP">
+            ئەزموونێکی تەواو جیاواز و بێ ئازار لە شەقامی ٤٠ مەتری هەولێر؛ بە تەکنەلۆژیای سکانەری 3D، چاندنی ددانی سویسری و ڤینیری سیرامیکی سروشتی کە بۆ شێوەی ڕووخسارت دیزاین دەکرێت.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-glow" id="t_ctaPrimary">حجزکردنی نۆرەی ئۆنلاین</a>
+            <a href="https://wa.me/9647506377337" target="_blank" rel="noopener" class="btn btn-glass" id="t_ctaSecondary">راوێژی خێرا لە واتسئەپ • 0750 637 7337</a>
+          </div>
+
+          <div class="kpi-strip">
+            <div>
+              <div class="kpi-num">4.9 ★</div>
+              <div class="kpi-lbl" id="t_kpi1">نمرەی نایاب لە گووگڵ</div>
+            </div>
+            <div>
+              <div class="kpi-num">229+</div>
+              <div class="kpi-lbl" id="t_kpi2">پێداچوونەوەی چارەخوازان</div>
+            </div>
+            <div>
+              <div class="kpi-num">3D Digital</div>
+              <div class="kpi-lbl" id="t_kpi3">سکان و دیزاینی پێشوەختە</div>
+            </div>
           </div>
         </div>
 
-        <div class="booking-card" id="booking">
-          <h2 id="t_formTitle">حجزکردنی نۆرەی خێرا</h2>
-          <p style="margin:0 0 1rem;font-size:0.88rem;color:var(--muted);" id="t_formSub">زانیارییەکانت پڕبکەرەوە تا ڕاستەوخۆ لە واتسئەپ نۆرەکەت جێگیر بکرێت.</p>
-          <form id="appointForm" novalidate>
-            <div class="field">
-              <label for="patName" id="t_lblName">ناوی سیانی</label>
-              <input type="text" id="patName" required minlength="2" placeholder="نموونە: ئارام محەمەد">
-              <div class="err" id="t_errName">تکایە ناوەکەت بنووسە.</div>
+        <div class="hero-visual">
+          <div class="floating-review">
+            <div style="color:#fbbf24;font-size:0.85rem;margin-block-end:0.2rem;">★★★★★ Google Review</div>
+            <p style="margin:0;font-size:0.8rem;color:#e2e8f0;" id="t_floatQuote">«پاکترین و مۆدێرنترین کلینیکی ددان لە هەولێر، دەستی پزیشکەکان زۆر سووک و بێ ئازارە.»</p>
+          </div>
+
+          <div class="studio-frame">
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85" alt="Nima Dental Studio Modern Suite in Erbil" fetchpriority="high">
+            <div class="studio-overlay">
+              <div>
+                <div style="font-size:0.75rem;color:#5eead4;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;" id="t_locTag">هەولێر • شەقامی ٤٠ مەتری</div>
+                <strong style="font-size:1.05rem;" id="t_locSub">ڕۆژانە کراوەیە: ٢:٠٠ی دوای نیوەڕۆ – ١٠:٠٠ی شەو</strong>
+              </div>
+              <a href="tel:+9647506377337" class="btn btn-ivory" style="padding:0.5rem 0.95rem;font-size:0.8rem;">0750 637 7337</a>
             </div>
-            <div class="field">
-              <label for="patPhone" id="t_lblPhone">ژمارەی مۆبایل</label>
-              <input type="tel" id="patPhone" required minlength="7" placeholder="0750 XXX XXXX">
-              <div class="err" id="t_errPhone">تکایە ژمارەی مۆبایل بنووسە.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2026 Bento Grid Treatments -->
+    <section class="section" id="treatments">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" id="t_bentoEye">پسپۆڕییە پزیشکییەکانمان</span>
+            <h2 id="t_bentoTitle">چارەسەری ورد و جوانکاریی ئاستبەرز</h2>
+          </div>
+          <a href="#booking" class="btn btn-dark" id="t_bentoAllBtn">داواکردنی پشکنین</a>
+        </div>
+
+        <div class="bento-grid" id="bentoContainer"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Before / After Digital Smile Slider -->
+    <section class="section" style="padding-block-start:0;" id="transformation">
+      <div class="container">
+        <div class="smile-studio">
+          <div>
+            <span class="eyebrow" style="color:#5eead4;" id="t_baEye">ئەنجامی ڕاستەقینە • تاقیکردنەوەی زیندوو</span>
+            <h2 style="font-size:clamp(1.7rem,1.3rem+1.6vw,2.5rem);margin:0.35rem 0 1rem;line-height:1.2;" id="t_baTitle">هێڵەکە بجوڵێنە بۆ بینینی جیاوازیی زەردەخەنەی هۆڵیوود</h2>
+            <p style="color:var(--muted-dark);margin:0 0 1.6rem;" id="t_baDesc">
+              لە کلینیکی نیما ڕەنگی سپی دەستکرد و نائاسایی دروست ناکەین؛ بەڵکو شەفافیەت و شێوەی سیرامیکی E-Max بەپێی ڕەنگی پێست و لێوت ڕێک دەخەین تا ١٠٠٪ سروشتی دەربکەوێت.
+            </p>
+            <a href="#booking" class="btn btn-glow" id="t_baCta">حجزکردنی ڕاوێژی زەردەخەنە</a>
+          </div>
+
+          <div class="compare-stage" id="compareStage">
+            <img class="img-before" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=85" alt="Smile before porcelain veneer restoration" loading="lazy">
+            <div class="img-after-wrap" id="afterWrap">
+              <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=85" alt="Radiant natural smile after E-Max veneers" loading="lazy">
             </div>
-            <div class="field">
-              <label for="patService" id="t_lblService">جۆری چارەسەر</label>
-              <select id="patService"></select>
+            <div class="compare-line" id="compareLine"></div>
+            <div class="compare-knob" id="compareKnob" aria-hidden="true">↔</div>
+            <span class="stage-tag tag-before" id="t_beforeTag">پێش چارەسەر</span>
+            <span class="stage-tag tag-after" id="t_afterTag">دوای سیرامیکی E-Max</span>
+            <label for="smileSlider" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">Compare Before and After Smile</label>
+            <input type="range" id="smileSlider" class="compare-range" min="8" max="92" value="52">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Patient Reviews -->
+    <section class="section" style="padding-block-start:1rem;" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" id="t_revEye">متمانەی ٢٢٩+ نەخۆش لە هەولێر</span>
+            <h2 id="t_revTitle">چارەخوازەکانمان لە Google Maps چی دەڵێن؟</h2>
+          </div>
+        </div>
+        <div class="reviews-grid" id="reviewsContainer"></div>
+      </div>
+    </section>
+
+    <!-- Split Booking & Embedded Real Erbil Map -->
+    <section class="section" style="padding-block-start:1rem;" id="booking">
+      <div class="container booking-split">
+        <div class="form-panel">
+          <span class="eyebrow" id="t_formEye">نۆرەگرتنی ڕاستەوخۆ</span>
+          <h2 style="margin:0 0 0.5rem;font-size:clamp(1.5rem,1.2rem+1.2vw,2.1rem);" id="t_formH2">نۆرەکەت لە ٣٠ چرکەدا جێگیر بکە</h2>
+          <p style="color:var(--muted);margin:0 0 1.5rem;font-size:0.93rem;" id="t_formSub">فۆڕمەکە پڕبکەرەوە تا داواکارییەکەت بە ڕێکخراوی ڕاستەوخۆ بچێت بۆ واتسئەپی پێشوازیی کلینیکی نیما.</p>
+
+          <form id="bookingForm" novalidate>
+            <div class="field-grid">
+              <div class="field">
+                <label for="fName" id="t_lName">ناوی تەواو</label>
+                <input type="text" id="fName" required minlength="2" placeholder="ئارام محەمەد">
+                <div class="err" id="t_eName">تکایە ناوەکەت بنووسە.</div>
+              </div>
+              <div class="field">
+                <label for="fPhone" id="t_lPhone">ژمارەی مۆبایل</label>
+                <input type="tel" id="fPhone" required minlength="7" placeholder="0750 XXX XXXX">
+                <div class="err" id="t_ePhone">تکایە ژمارەی مۆبایل بنووسە.</div>
+              </div>
             </div>
+
             <div class="field">
-              <label for="patTime" id="t_lblTime">ڕۆژ و کاتی گونجاو</label>
-              <input type="text" id="patTime" required placeholder="نموونە: سبەی کاتژمێر ٤ی عەسر">
-              <div class="err" id="t_errTime">تکایە کاتێک دیاری بکە.</div>
+              <label for="fService" id="t_lSvc">چارەسەری داواکراو</label>
+              <select id="fService"></select>
             </div>
-            <button type="submit" class="btn btn-teal" style="inline-size:100%;" id="t_submitBtn">💬 ناردنی داواکاری نۆرە بۆ واتسئەپ</button>
+
+            <div class="field">
+              <label for="fDate" id="t_lDate">ڕۆژ و کاتی پێشنیارکراو</label>
+              <input type="text" id="fDate" required placeholder="نموونە: سبەی کاتژمێر ٥:٠٠ی ئێوارە">
+              <div class="err" id="t_eDate">تکایە ڕۆژ و کات بنووسە.</div>
+            </div>
+
+            <button type="submit" class="btn btn-glow" style="inline-size:100%;padding-block:0.9rem;font-size:0.96rem;" id="t_submit">
+              ناردن و جێگیرکردنی نۆرە لە واتسئەپ
+            </button>
           </form>
         </div>
-      </div>
-    </section>
 
-    <section class="section" id="services">
-      <div class="container">
-        <div class="sec-head">
-          <h2 id="t_svcHeading">خزمەتگوزارییە پزیشکی و جوانکارییەکانمان</h2>
-          <p style="color:var(--muted);margin:0;" id="t_svcSub">هەموو چارەسەرەکانی ددان لەژێر یەک سەقفدا بە گەرەنتی و کوالێتی بەرز.</p>
-        </div>
-        <div class="services-grid" id="servicesGrid"></div>
-      </div>
-    </section>
-
-    <section class="section section-white" id="location">
-      <div class="container">
-        <div class="sec-head">
-          <h2 id="t_locHeading">ناونیشان و کاتی دەوام</h2>
-        </div>
-        <div class="info-grid">
-          <div class="info-box">
-            <h3 style="margin-top:0;color:var(--navy);" id="t_addrTitle">📍 ناونیشانی کلینیک</h3>
-            <p id="t_addrBody" style="margin:0 0 1rem;color:var(--muted);">هەولێر — شەقامی ٤٠ مەتری (40m Road, Erbil)</p>
-            <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=36.2159343,44.0305208" id="t_mapBtn">🗺 کردنەوەی نەخشە لە Google Maps</a>
-          </div>
-          <div class="info-box">
-            <h3 style="margin-top:0;color:var(--navy);" id="t_hoursTitle">🕒 کاتەکانی کارکردن</h3>
-            <p id="t_hoursBody" style="margin:0 0 1rem;color:var(--muted);">یەکشەممە تا پێنجشەممە: ٢:٠٠ی دوای نیوەڕۆ – ١٠:٠٠ی شەو</p>
-            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/9647506377337" id="t_callBtn">💬 پەیوەندی ڕاستەوخۆ: 0750 637 7337</a>
+        <div class="map-panel">
+          <iframe
+            class="map-frame"
+            title="Nima Dental Clinic Erbil 40m Road Location"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=36.2159343,44.0305208&z=15&output=embed">
+          </iframe>
+          <div class="map-meta">
+            <div>
+              <div style="color:#5eead4;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;" id="t_mapLabel">ناونیشانی کلینیک</div>
+              <strong style="font-size:1.12rem;display:block;margin-block-start:0.2rem;" id="t_mapAddr">هەولێر — شەقامی ٤٠ مەتری (40m Road, Erbil)</strong>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;padding-block-start:0.75rem;border-block-start:1px solid var(--border-dark);">
+              <span style="font-size:0.88rem;color:var(--muted-dark);" id="t_mapHours">کاتەکانی کار: ٢:٠٠ د.ن – ١٠:٠٠ شەو</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=36.2159343,44.0305208" target="_blank" rel="noopener" class="btn btn-glass" style="padding:0.48rem 0.95rem;font-size:0.8rem;" id="t_mapOpen">کردنەوەی ڕێنیشاندەر</a>
+            </div>
           </div>
         </div>
       </div>
@@ -402,160 +882,223 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <strong style="color:#fff;">Nima Dental Clinic • کلینیکی ددانی نیما</strong> — Erbil, 40m Road • 0750 637 7337
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+      <div><strong style="color:#fff;">Nima Dental Clinic • کلینیکی ددانی نیما</strong> — 40m Road, Erbil, Kurdistan</div>
+      <div>Appointments &amp; WhatsApp Desk: <a href="tel:+9647506377337" style="color:#5eead4;text-decoration:none;font-weight:700;">0750 637 7337</a></div>
     </div>
   </footer>
 
-  <a class="wa-fab" href="https://wa.me/9647506377337" target="_blank" rel="noopener" id="t_fabWa">💬 WhatsApp: 0750 637 7337</a>
+  <a class="wa-floating" href="https://wa.me/9647506377337" target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>0750 637 7337</span>
+  </a>
 
   <script>
-    const I18N = {
+    const SVGS = {
+      sparkle: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
+      implant: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l-1 6H8L7 4Z"/><path d="M9 10h6v3H9z"/><path d="M10 13h4l-1 8h-2l-1-8Z"/><path d="M9 16h6"/><path d="M9.5 18.5h5"/></svg>',
+      aligner: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M8 8v8"/><path d="M12 8v8"/><path d="M16 8v8"/></svg>',
+      laser: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="m4.93 4.93 2.12 2.12"/><path d="m16.95 16.95 2.12 2.12"/><path d="M2 12h3"/><path d="M19 12h3"/></svg>',
+      shield: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>'
+    };
+
+    const DATA = {
       ckb: {
         dir: 'rtl',
-        t_topLoc: '📍 هەولێر، شەقامی ٤٠ مەتری • پەیوەندی: 0750 637 7337',
-        t_brandName: 'کلینیکی ددانی نیما',
-        t_brandSub: 'Nima Dental Clinic • هەولێر',
-        t_navServices: 'خزمەتگوزارییەکان',
-        t_navBooking: 'حجزکردنی نۆرە',
-        t_navLocation: 'ناونیشان و کاتەکان',
-        t_headerWa: '💬 نۆرە بگرە لە واتسئەپ',
-        t_ratingPill: '★ 4.9 لە Google Maps (زیاتر لە ٢٢٩ هەڵسەنگاندنی ڕاستەقینە)',
-        t_heroTitle: 'زەردەخەنەیەکی تەندروست و سەرنجڕاکێش لە <span>کلینیکی ددانی نیما</span>',
-        t_heroDesc: 'بە نوێترین ئامێری پزیشکیی دیجیتاڵی و ستافێکی پسپۆڕ لە شاری هەولێر، چارەسەری بێ ئازار، چاندنی ددان و زەردەخەنەی هۆڵیوود پێشکەش دەکەین بە بەرزترین ستانداردی پاکوخاوێنی.',
-        t_heroCta1: '📅 نۆرەی ئۆنلاین بگرە',
-        t_heroCta2: '📞 0750 637 7337',
-        t_stat1: 'متمانەی چارەخوازان',
-        t_stat2: 'پێداچوونەوەی گووگڵ',
-        t_stat3: 'تەعقیم و ئامێری مۆدێرن',
-        t_formTitle: 'حجزکردنی نۆرەی خێرا',
-        t_formSub: 'زانیارییەکانت پڕبکەرەوە تا ڕاستەوخۆ لە واتسئەپ نۆرەکەت جێگیر بکرێت.',
-        t_lblName: 'ناوی سیانی',
-        t_errName: 'تکایە ناوەکەت بنووسە.',
-        t_lblPhone: 'ژمارەی مۆبایل',
-        t_errPhone: 'تکایە ژمارەی مۆبایل بنووسە.',
-        t_lblService: 'جۆری چارەسەر',
-        t_lblTime: 'ڕۆژ و کاتی گونجاو',
-        t_errTime: 'تکایە کاتێک دیاری بکە.',
-        t_submitBtn: '💬 ناردنی داواکاری نۆرە بۆ واتسئەپ',
-        t_svcHeading: 'خزمەتگوزارییە پزیشکی و جوانکارییەکانمان',
-        t_svcSub: 'هەموو چارەسەرەکانی ددان لەژێر یەک سەقفدا بە گەرەنتی و کوالێتی بەرز.',
-        t_locHeading: 'ناونیشان و کاتی دەوام',
-        t_addrTitle: '📍 ناونیشانی کلینیک',
-        t_addrBody: 'هەولێر — شەقامی ٤٠ مەتری (40m Road, Erbil)',
-        t_mapBtn: '🗺 کردنەوەی نەخشە لە Google Maps',
-        t_hoursTitle: '🕒 کاتەکانی کارکردن',
-        t_hoursBody: 'ڕۆژانە لە کاتژمێر ٢:٠٠ی دوای نیوەڕۆ تا ١٠:٠٠ی شەو کراوەیە',
-        t_callBtn: '💬 پەیوەندی ڕاستەوخۆ: 0750 637 7337',
-        bookBtn: 'حجزکردنی ئەم چارەسەرە ←',
-        services: [
-          { icon: '✨', title: 'زەردەخەنەی هۆڵیوود و ڤینیر', desc: 'دیزاینی دیجیتاڵی زەردەخەنە بە سیرامیکی ئەسڵی و ڕەنگی سروشتی.' },
-          { icon: '🦷', title: 'چاندنی ددان (Dental Implants)', desc: 'جێگرەوەی هەمیشەیی ددانە لەدەستچووەکان بە باشترین براندی جیهانی و بێ ئازار.' },
-          { icon: '😁', title: 'ڕاستکردنەوەی ددان (تەقویم)', desc: 'تەقویمی شەفاف (Invisalign) و ئاسایی بۆ ڕێکخستنی جوانی ڕیزی ددانەکان.' },
-          { icon: '💎', title: 'سپیکردنەوەی ددان بە لێزەر', desc: 'سپیکردنەوەی خێرا لە یەک دانیشتندا بێ زیانگەیاندن بە مینای ددان.' },
-          { icon: '🛡️', title: 'چارەسەری دەمار و پڕکردنەوە', desc: 'دەماربڕین بە ئامێری مۆدێرن و پڕکردنەوەی جوانکاری بە هەمان ڕەنگی ددان.' },
-          { icon: '👶', title: 'پزیشکیی ددانی منداڵان', desc: 'ژینگەیەکی هێمن و دۆستانە بۆ پاراستن و چارەسەری ددانی منداڵەکانتان.' }
+        t_brand: 'کلینیکی ددانی نیما',
+        t_sub: 'NIMA DENTAL STUDIO • هەولێر',
+        t_nav1: 'چارەسەرەکان',
+        t_nav2: 'پێش و دوای جوانکاری',
+        t_nav3: 'دەنگی نەخۆشەکان',
+        t_nav4: 'حجزکردنی نۆرە',
+        t_navCta: 'نۆرە بگرە',
+        t_badge: '4.9 لە Google Maps • ٢٢٩+ هەڵسەنگاندنی پشتڕاستکراوە لە هەولێر',
+        t_heroH1: 'هونەری دیزاینی زەردەخەنە و پزیشکیی ددانی دیجیتاڵی لە <span class="highlight">نیما ستۆدیۆ</span>',
+        t_heroP: 'ئەزموونێکی تەواو جیاواز و بێ ئازار لە شەقامی ٤٠ مەتری هەولێر؛ بە تەکنەلۆژیای سکانەری 3D، چاندنی ددانی سویسری و ڤینیری سیرامیکی سروشتی کە بۆ شێوەی ڕووخسارت دیزاین دەکرێت.',
+        t_ctaPrimary: 'حجزکردنی نۆرەی ئۆنلاین',
+        t_ctaSecondary: 'ڕاوێژی واتسئەپ • 0750 637 7337',
+        t_kpi1: 'نمرەی نایاب لە گووگڵ',
+        t_kpi2: 'پێداچوونەوەی چارەخوازان',
+        t_kpi3: 'سکان و دیزاینی پێشوەختە',
+        t_floatQuote: '«پاکترین و مۆدێرنترین کلینیکی ددان لە هەولێر، دەستی پزیشکەکان زۆر سووک و بێ ئازارە.»',
+        t_locTag: 'هەولێر • شەقامی ٤٠ مەتری',
+        t_locSub: 'ڕۆژانە کراوەیە: ٢:٠٠ی دوای نیوەڕۆ – ١٠:٠٠ی شەو',
+        t_bentoEye: 'پسپۆڕییە پزیشکییەکانمان',
+        t_bentoTitle: 'چارەسەری ورد و جوانکاریی ئاستبەرز',
+        t_bentoAllBtn: 'داواکردنی پشکنین',
+        t_baEye: 'ئەنجامی ڕاستەقینە • تاقیکردنەوەی زیندوو',
+        t_baTitle: 'هێڵەکە بجوڵێنە بۆ بینینی جیاوازیی زەردەخەنەی هۆڵیوود',
+        t_baDesc: 'لە کلینیکی نیما ڕەنگی سپی دەستکرد و نائاسایی دروست ناکەین؛ بەڵکو شەفافیەت و شێوەی سیرامیکی E-Max بەپێی ڕەنگی پێست و لێوت ڕێک دەخەین تا ١٠٠٪ سروشتی دەربکەوێت.',
+        t_baCta: 'حجزکردنی ڕاوێژی زەردەخەنە',
+        t_beforeTag: 'پێش چارەسەر',
+        t_afterTag: 'دوای سیرامیکی E-Max',
+        t_revEye: 'متمانەی ٢٢٩+ نەخۆش لە هەولێر',
+        t_revTitle: 'چارەخوازەکانمان لە Google Maps چی دەڵێن؟',
+        t_formEye: 'نۆرەگرتنی ڕاستەوخۆ',
+        t_formH2: 'نۆرەکەت لە ٣٠ چرکەدا جێگیر بکە',
+        t_formSub: 'فۆڕمەکە پڕبکەرەوە تا داواکارییەکەت بە ڕێکخراوی ڕاستەوخۆ بچێت بۆ واتسئەپی پێشوازیی کلینیکی نیما.',
+        t_lName: 'ناوی تەواو',
+        t_eName: 'تکایە ناوەکەت بنووسە.',
+        t_lPhone: 'ژمارەی مۆبایل',
+        t_ePhone: 'تکایە ژمارەی مۆبایل بنووسە.',
+        t_lSvc: 'چارەسەری داواکراو',
+        t_lDate: 'ڕۆژ و کاتی پێشنیارکراو',
+        t_eDate: 'تکایە ڕۆژ و کات بنووسە.',
+        t_submit: 'ناردن و جێگیرکردنی نۆرە لە واتسئەپ',
+        t_mapLabel: 'ناونیشانی کلینیک',
+        t_mapAddr: 'هەولێر — شەقامی ٤٠ مەتری (40m Road, Erbil)',
+        t_mapHours: 'کاتەکانی کار: ٢:٠٠ د.ن – ١٠:٠٠ شەو',
+        t_mapOpen: 'کردنەوەی نەخشە',
+        pickTxt: 'هەڵبژاردنی ئەم چارەسەرە',
+        featured: {
+          tag: 'پڕداواکاریترین لە هەولێر',
+          title: 'زەردەخەنەی هۆڵیوودی دیجیتاڵی (3D E-Max Veneers)',
+          desc: 'پێش دەستکاریکردنی ددانت، شێوەی زەردەخەنە نوێیەکەت لەسەر شاشەی 3D ببینە بە توێژاڵی سیرامیکی تەنک و بێ زیان.'
+        },
+        cards: [
+          { svg: 'implant', title: 'چاندنی ددانی سویسری و ئەڵمانی', desc: 'چاندنی خێرا و بێ نەشتەرگەری قورس بە ڕێنیشاندەری دیجیتاڵی و گەرەنتی درێژخایەن.' },
+          { svg: 'aligner', title: 'تەقویمی شەفاف (Clear Aligners)', desc: 'ڕاستکردنەوەی ڕیزی ددانەکان بە قاڵبی شەفافی نەبینراو بێ تەلی ئاسن.' },
+          { svg: 'laser', title: 'سپیکردنەوەی کلینیکی بە لێزەر', desc: 'کردنەوەی ڕەنگی ددان تا چەند پلەیەک لە ٤٥ خولەکدا بێ هەستیاری.' },
+          { svg: 'shield', title: 'دەماربڕینی بێ ئازار و زێرکۆن', desc: 'چارەسەری وردی ڕەگی ددان لە یەک دانیشتندا بە ئامێری ڕۆتاری مۆدێرن.' }
+        ],
+        reviews: [
+          { name: 'هاوکار سەلیم', role: 'چارەخوازی چاندنی ددان', text: 'بەڕاستی لە ڕووی پاکوخاوێنی و ڕێزگرتن و شارەزایی پزیشکەکانەوە یەکێکە لە باشترین کلینیکەکانی هەولێر.' },
+          { name: 'سارا کامەران', role: 'ڤینیری سیرامیکی E-Max', text: 'زۆر دەترسام ڕەنگی ددانم دەستکرد دەربچێت، بەڵام ئەنجامەکەی ئەوەندە سروشتی و جوان دەرچوو هەمووان پرسیارم لێ دەکەن.' },
+          { name: 'دانا عەبدولڕەحمان', role: 'چارەسەری دەمار', text: 'ترسێکی زۆرم لە پزیشکی ددان هەبوو، بەڵام لە کلینیکی نیما هیچ هەستم بە ئازار نەکرد. دەستخۆشیتان لێ دەکەم.' }
         ]
       },
       ar: {
         dir: 'rtl',
-        t_topLoc: '📍 أربيل، شارع ٤٠ متري • للحجز: 0750 637 7337',
-        t_brandName: 'عيادة نيما لطب الأسنان',
-        t_brandSub: 'Nima Dental Clinic • أربيل',
-        t_navServices: 'خدماتنا الطبية',
-        t_navBooking: 'حجز موعد',
-        t_navLocation: 'العنوان وأوقات الدوام',
-        t_headerWa: '💬 احجز عبر واتساب',
-        t_ratingPill: '★ 4.9 على خرائط جوجل (أكثر من ٢٢٩ تقييم حقيقي)',
-        t_heroTitle: 'ابتسامة صحية ومثالية في <span>عيادة نيما لطب الأسنان</span>',
-        t_heroDesc: 'بأحدث التقنيات الرقمية وكادر طبي متخصص في أربيل، نقدم علاجات بدون ألم، زراعة الأسنان، وابتسامة هوليوود بأعلى معايير التعقيم والجودة.',
-        t_heroCta1: '📅 احجز موعدك الآن',
-        t_heroCta2: '📞 0750 637 7337',
-        t_stat1: 'تقييم المراجعين',
-        t_stat2: 'مراجعة على جوجل',
-        t_stat3: 'تعقيم وتقنيات حديثة',
-        t_formTitle: 'حجز موعد فوري',
-        t_formSub: 'أدخل بياناتك لتأكيد موعدك مباشرة عبر واتساب العيادة.',
-        t_lblName: 'الاسم الكامل',
-        t_errName: 'يرجى إدخال الاسم.',
-        t_lblPhone: 'رقم الهاتف',
-        t_errPhone: 'يرجى إدخال رقم الهاتف.',
-        t_lblService: 'نوع الخدمة المطلوبة',
-        t_lblTime: 'اليوم والوقت المفضل',
-        t_errTime: 'يرجى تحديد الموعد المفضل.',
-        t_submitBtn: '💬 إرسال طلب الحجز عبر واتساب',
-        t_svcHeading: 'خدمات طب وتجميل الأسنان',
-        t_svcSub: 'رعاية متكاملة لأسنانك تحت سقف واحد بأعلى جودة.',
-        t_locHeading: 'موقع العيادة وأوقات العمل',
-        t_addrTitle: '📍 عنوان العيادة',
-        t_addrBody: 'أربيل — شارع ٤٠ متري (40m Road, Erbil)',
-        t_mapBtn: '🗺 فتح الموقع في خرائط جوجل',
-        t_hoursTitle: '🕒 أوقات العمل',
-        t_hoursBody: 'يومياً من الساعة 2:00 ظهراً حتى 10:00 مساءً',
-        t_callBtn: '💬 تواصل مباشر: 0750 637 7337',
-        bookBtn: 'احجز هذه الخدمة ←',
-        services: [
-          { icon: '✨', title: 'ابتسامة هوليوود والفينير', desc: 'تصميم رقمي للابتسامة بعدسات خزفية طبيعية فائقة الدقة.' },
-          { icon: '🦷', title: 'زراعة الأسنان الفورية', desc: 'تعويض الأسنان المفقودة بأفضل الزرعات العالمية بدون ألم.' },
-          { icon: '😁', title: 'تقويم الأسنان الشفاف والمعدني', desc: 'تصحيح اصطفاف الأسنان بأحدث أنظمة التقويم الشفاف.' },
-          { icon: '💎', title: 'تبييض الأسنان بالليزر', desc: 'نتائج فورية وآمنة على مينا الأسنان في جلسة واحدة.' },
-          { icon: '🛡️', title: 'علاج الجذور والحشوات التجميلية', desc: 'سحب عصب دقيق بأجهزة حديثة وحشوات مطابقة للون السن.' },
-          { icon: '👶', title: 'طب أسنان الأطفال', desc: 'عناية لطيفة ووقائية لأسنان أطفالكم في بيئة مريحة.' }
+        t_brand: 'عيادة نيما لطب الأسنان',
+        t_sub: 'NIMA DENTAL STUDIO • أربيل',
+        t_nav1: 'التخصصات',
+        t_nav2: 'قبل وبعد',
+        t_nav3: 'آراء المراجعين',
+        t_nav4: 'حجز موعد',
+        t_navCta: 'احجز الآن',
+        t_badge: '4.9 على خرائط جوجل • +٢٢٩ مراجعة موثقة في أربيل',
+        t_heroH1: 'فن تصميم الابتسامة وطب الأسنان الرقمي في <span class="highlight">نيما ستوديو</span>',
+        t_heroP: 'تجربة طبية فاخرة بدون ألم في شارع ٤٠ متري بأربيل؛ مسح رقمي ثلاثي الأبعاد، زراعة أسنان سويسرية، وعدسات إيماكس خزفية مصممة خصيصاً لملامح وجهك.',
+        t_ctaPrimary: 'احجز موعدك أونلاين',
+        t_ctaSecondary: 'استشارة واتساب • 0750 637 7337',
+        t_kpi1: 'تقييم خرائط جوجل',
+        t_kpi2: 'مراجعة حقيقية',
+        t_kpi3: 'تصميم رقمي مسبق',
+        t_floatQuote: '«أرقى وأنظف عيادة أسنان في أربيل، تعامل راقٍ وعلاج بدون أي ألم.»',
+        t_locTag: 'أربيل • شارع ٤٠ متري',
+        t_locSub: 'نستقبلكم يومياً: 2:00 ظهراً – 10:00 مساءً',
+        t_bentoEye: 'تخصصاتنا الدقيقة',
+        t_bentoTitle: 'رعاية طبية وتجميلية بمعايير عالمية',
+        t_bentoAllBtn: 'اطلب استشارة',
+        t_baEye: 'نتائج حقيقية • معاينة تفاعلية',
+        t_baTitle: 'حرّك المؤشر لمشاهدة تحوّل الابتسامة الطبيعية',
+        t_baDesc: 'نصمم عدسات E-Max الخزفية بشفافية طبيعية تحاكي مينا الأسنان الحقيقية وتتناغم مع ملامح الوجه بعيداً عن المظهر الصناعي.',
+        t_baCta: 'احجز جلسة تصميم الابتسامة',
+        t_beforeTag: 'قبل العلاج',
+        t_afterTag: 'بعد عدسات E-Max',
+        t_revEye: 'ثقة +٢٢٩ مراجع في أربيل',
+        t_revTitle: 'ماذا يقول مراجعونا على Google Maps؟',
+        t_formEye: 'الحجز المباشر',
+        t_formH2: 'أكّد موعدك خلال ٣٠ ثانية',
+        t_formSub: 'أكمل البيانات ليتم إرسال طلب الحجز مباشرة إلى مكتب استقبال عيادة نيما عبر واتساب.',
+        t_lName: 'الاسم الكامل',
+        t_eName: 'يرجى كتابة الاسم.',
+        t_lPhone: 'رقم الجوال',
+        t_ePhone: 'يرجى إدخال رقم الهاتف.',
+        t_lSvc: 'الخدمة المطلوبة',
+        t_lDate: 'اليوم والوقت المفضل',
+        t_eDate: 'يرجى تحديد الموعد.',
+        t_submit: 'تأكيد الموعد عبر واتساب',
+        t_mapLabel: 'موقع العيادة',
+        t_mapAddr: 'أربيل — شارع ٤٠ متري (40m Road, Erbil)',
+        t_mapHours: 'أوقات الدوام: 2:00 ظهراً – 10:00 مساءً',
+        t_mapOpen: 'فتح الاتجاهات',
+        pickTxt: 'اختيار هذه الخدمة',
+        featured: {
+          tag: 'الأكثر طلباً في أربيل',
+          title: 'ابتسامة هوليوود الرقمية (3D E-Max Veneers)',
+          desc: 'شاهد شكل ابتسامتك الجديدة بتقنية ثلاثية الأبعاد قبل البدء، بقشور خزفية فائقة الرقة والجمال.'
+        },
+        cards: [
+          { svg: 'implant', title: 'زراعة الأسنان السويسرية والألمانية', desc: 'زراعة موجهة رقمياً بأعلى نسب نجاح وراحة تامة للمراجع.' },
+          { svg: 'aligner', title: 'التقويم الشفاف (Clear Aligners)', desc: 'تصحيح اصطفاف الأسنان بقوالب شفافة مريحة وغير مرئية.' },
+          { svg: 'laser', title: 'تبييض الأسنان الفوري بالليزر', desc: 'إشراقة فورية وآمنة على مينا الأسنان خلال جلسة واحدة.' },
+          { svg: 'shield', title: 'علاج الجذور وتيجان الزيركون', desc: 'سحب عصب بدون ألم بأحدث الأجهزة الروتاري وترميمات تجميلية.' }
+        ],
+        reviews: [
+          { name: 'أحمد الجبوري', role: 'زراعة أسنان', text: 'عيادة فخمة جداً وتعقيم على أعلى مستوى. الدكتور شرح كل خطوة بدقة والنتيجة ممتازة.' },
+          { name: 'نور الهدى', role: 'تجميل وفينير', text: 'حصلت على ابتسامة طبيعية جداً بدون أي مبالغة، شكراً لكادر عيادة نيما الرائع.' },
+          { name: 'كارزان محمد', role: 'علاج عصب', text: 'أفضل تجربة لي مع طبيب أسنان في أربيل، دقة في المواعيد وعلاج بلا ألم.' }
         ]
       },
       en: {
         dir: 'ltr',
-        t_topLoc: '📍 40m Road, Erbil, Kurdistan • Appointments: 0750 637 7337',
-        t_brandName: 'Nima Dental Clinic',
-        t_brandSub: 'Cosmetic & Implant Dentistry • Erbil',
-        t_navServices: 'Treatments',
-        t_navBooking: 'Book Appointment',
-        t_navLocation: 'Location & Hours',
-        t_headerWa: '💬 Book on WhatsApp',
-        t_ratingPill: '★ 4.9 Rated on Google Maps (229+ Verified Patient Reviews)',
-        t_heroTitle: 'Precision Cosmetic & Pain-Free Dentistry at <span>Nima Dental Clinic</span>',
-        t_heroDesc: 'Trusted by 229+ five-star reviewers in Erbil. Experience digital smile design, world-class implants, and gentle family dental care on 40m Road.',
-        t_heroCta1: '📅 Book Online Now',
-        t_heroCta2: '📞 0750 637 7337',
-        t_stat1: 'Google Star Rating',
-        t_stat2: 'Verified Reviews',
-        t_stat3: 'Hospital-Grade Sterilization',
-        t_formTitle: 'Quick Appointment Request',
-        t_formSub: 'Fill out your preferred treatment and confirm instantly via WhatsApp.',
-        t_lblName: 'Full Name',
-        t_errName: 'Please enter your full name.',
-        t_lblPhone: 'Phone Number',
-        t_errPhone: 'Please enter your phone number.',
-        t_lblService: 'Select Treatment',
-        t_lblTime: 'Preferred Day & Time',
-        t_errTime: 'Please enter your preferred day and time.',
-        t_submitBtn: '💬 Confirm Appointment via WhatsApp →',
-        t_svcHeading: 'Comprehensive Dental & Cosmetic Treatments',
-        t_svcSub: 'Modern digital dentistry tailored for lasting comfort and natural aesthetics.',
-        t_locHeading: 'Clinic Address & Opening Hours',
-        t_addrTitle: '📍 Clinic Location',
-        t_addrBody: '40m Road, Erbil, Kurdistan Region, Iraq',
-        t_mapBtn: '🗺 Open Directions in Google Maps',
-        t_hoursTitle: '🕒 Opening Hours',
-        t_hoursBody: 'Open Daily: 2:00 PM – 10:00 PM',
-        t_callBtn: '💬 Direct Desk: 0750 637 7337',
-        bookBtn: 'Book This Treatment →',
-        services: [
-          { icon: '✨', title: 'Hollywood Smile & Porcelain Veneers', desc: 'Custom digital smile design crafted with ultra-natural ceramic veneers.' },
-          { icon: '🦷', title: 'Guided Dental Implants', desc: 'Permanent, natural-feeling tooth replacement using Swiss & German implant systems.' },
-          { icon: '😁', title: 'Clear Aligners & Orthodontics', desc: 'Discreet teeth straightening for teens and adults.' },
-          { icon: '💎', title: 'Laser Teeth Whitening', desc: 'Safe, enamel-friendly brightening in a single 45-minute visit.' },
-          { icon: '🛡️', title: 'Painless Root Canal & Fillings', desc: 'Rotary endodontics and tooth-colored composite restorations.' },
-          { icon: '👶', title: 'Pediatric & Preventive Care', desc: 'Gentle checkups, fluoride protection, and cavity prevention for kids.' }
+        t_brand: 'Nima Dental Studio',
+        t_sub: 'DIGITAL & COSMETIC DENTISTRY • ERBIL',
+        t_nav1: 'Treatments',
+        t_nav2: 'Smile Gallery',
+        t_nav3: 'Patient Stories',
+        t_nav4: 'Book Visit',
+        t_navCta: 'Book Now',
+        t_badge: '4.9★ on Google Maps • 229+ Verified Reviews in Erbil',
+        t_heroH1: 'The Art of Digital Smile Design &amp; <span class="serif-accent highlight">Precision Dentistry</span>',
+        t_heroP: 'Experience serene, pain-free cosmetic and implant dentistry on 40m Road, Erbil—combining 3D intraoral scanning, Swiss implantology, and bespoke porcelain veneers.',
+        t_ctaPrimary: 'Reserve Your Consultation',
+        t_ctaSecondary: 'WhatsApp Concierge • 0750 637 7337',
+        t_kpi1: 'Google Maps Rating',
+        t_kpi2: 'Verified Erbil Reviews',
+        t_kpi3: '3D Smile Preview Workflow',
+        t_floatQuote: '“Hands down the cleanest, most modern dental clinic in Erbil. Truly painless care.”',
+        t_locTag: 'Erbil • 40m Road',
+        t_locSub: 'Open Daily: 2:00 PM – 10:00 PM',
+        t_bentoEye: 'Clinical Excellence',
+        t_bentoTitle: 'Bespoke Cosmetic &amp; Restorative Care',
+        t_bentoAllBtn: 'Schedule Checkup',
+        t_baEye: 'Interactive Preview • Real Craftsmanship',
+        t_baTitle: 'Slide to Preview Natural E-Max Porcelain Transformation',
+        t_baDesc: 'We reject artificial chalky teeth. Every veneer case at Nima Studio is layered for lifelike translucency, facial harmony, and long-term gum health.',
+        t_baCta: 'Book a Smile Assessment',
+        t_beforeTag: 'Before',
+        t_afterTag: 'After E-Max Veneers',
+        t_revEye: 'Trusted by 229+ Patients',
+        t_revTitle: 'Verified Patient Experiences on Google',
+        t_formEye: 'Concierge Scheduling',
+        t_formH2: 'Reserve Your Visit in 30 Seconds',
+        t_formSub: 'Select your treatment and preferred time—your request routes straight to our reception desk via WhatsApp.',
+        t_lName: 'Full Name',
+        t_eName: 'Please enter your name.',
+        t_lPhone: 'Mobile Number',
+        t_ePhone: 'Please enter your phone number.',
+        t_lSvc: 'Selected Treatment',
+        t_lDate: 'Preferred Day & Time',
+        t_eDate: 'Please specify a preferred day and time.',
+        t_submit: 'Confirm Appointment on WhatsApp →',
+        t_mapLabel: 'Studio Location',
+        t_mapAddr: '40m Road, Erbil, Kurdistan Region',
+        t_mapHours: 'Hours: 2:00 PM – 10:00 PM',
+        t_mapOpen: 'Open Directions',
+        pickTxt: 'Select Treatment →',
+        featured: {
+          tag: 'Signature Treatment',
+          title: '3D Digital Hollywood Smile & E-Max Veneers',
+          desc: 'Preview your exact smile architecture in 3D before treatment begins, crafted with ultra-thin biocompatible ceramic.'
+        },
+        cards: [
+          { svg: 'implant', title: 'Guided Swiss & German Implants', desc: 'Minimally invasive 3D-guided tooth replacement built for lifetime stability.' },
+          { svg: 'aligner', title: 'Invisible Clear Aligners', desc: 'Discreet, wire-free orthodontic alignment engineered for comfort.' },
+          { svg: 'laser', title: 'Clinical Laser Whitening', desc: 'Enamel-safe multi-shade brightening completed in a single 45-minute visit.' },
+          { svg: 'shield', title: 'Microscopic Root Canal & Zirconia', desc: 'Single-visit painless rotary endodontics and natural zirconia crowns.' }
+        ],
+        reviews: [
+          { name: 'Hawkar S.', role: 'Implant Patient', text: 'World-class sterilization, zero waiting time, and genuinely gentle doctors. Best dental experience in Erbil.' },
+          { name: 'Sara K.', role: 'Porcelain Veneers', text: 'My veneers look completely natural—subtle translucency and custom shape. Worth every dinar.' },
+          { name: 'Dana A.', role: 'Endodontic Care', text: 'Overcame my lifelong fear of dentists here. Painless from start to finish.' }
         ]
       }
     };
 
-    let currentLang = 'ckb';
-
-    function setLanguage(lang) {
-      currentLang = lang;
-      const d = I18N[lang];
+    function renderLang(lang) {
+      const d = DATA[lang];
       document.documentElement.lang = lang;
       document.documentElement.dir = d.dir;
 
@@ -570,35 +1113,80 @@
         }
       });
 
-      const select = document.getElementById('patService');
-      select.innerHTML = d.services.map((s) => `<option value="${s.title}">${s.title}</option>`).join('');
-
-      const grid = document.getElementById('servicesGrid');
-      grid.innerHTML = d.services.map((s) => `
-        <article class="svc-card">
-          <div>
-            <div class="svc-icon" aria-hidden="true">${s.icon}</div>
-            <h3 style="margin:0 0 0.45rem;color:var(--navy);">${s.title}</h3>
-            <p style="margin:0 0 1.15rem;color:var(--muted);font-size:0.92rem;">${s.desc}</p>
+      const bento = document.getElementById('bentoContainer');
+      const featuredHtml = `
+        <article class="bento-card bento-featured">
+          <div class="bento-featured-copy">
+            <div>
+              <span style="display:inline-block;padding:0.25rem 0.75rem;border-radius:999px;background:rgba(20,184,166,0.18);color:#5eead4;font-size:0.76rem;font-weight:700;">${d.featured.tag}</span>
+              <h3 style="font-size:clamp(1.35rem,1.1rem+0.9vw,1.75rem);margin:0.85rem 0 0.6rem;color:#fff;">${d.featured.title}</h3>
+              <p>${d.featured.desc}</p>
+            </div>
+            <button type="button" class="link-arrow" data-pick="${d.featured.title}" style="margin-block-start:1.25rem;">${d.pickTxt}</button>
           </div>
-          <button type="button" class="btn btn-outline" data-pick="${s.title}">${d.bookBtn}</button>
+          <div class="bento-featured-img">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=85" alt="Digital 3D Dental Smile Design" loading="lazy">
+          </div>
+        </article>
+      `;
+
+      const cardsHtml = d.cards.map((c) => `
+        <article class="bento-card">
+          <div>
+            <div class="icon-ring" aria-hidden="true">${SVGS[c.svg]}</div>
+            <h3>${c.title}</h3>
+            <p>${c.desc}</p>
+          </div>
+          <button type="button" class="link-arrow" data-pick="${c.title}">${d.pickTxt}</button>
         </article>
       `).join('');
 
-      grid.querySelectorAll('[data-pick]').forEach((btn) => {
+      bento.innerHTML = featuredHtml + cardsHtml;
+
+      const allServices = [d.featured.title, ...d.cards.map((x) => x.title)];
+      const sel = document.getElementById('fService');
+      sel.innerHTML = allServices.map((s) => `<option value="${s}">${s}</option>`).join('');
+
+      bento.querySelectorAll('[data-pick]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          select.value = btn.dataset.pick;
-          document.getElementById('patName').focus();
+          sel.value = btn.dataset.pick;
           document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('fName').focus();
         });
       });
+
+      document.getElementById('reviewsContainer').innerHTML = d.reviews.map((r) => `
+        <article class="rev-card">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p style="margin:0.75rem 0 1.1rem;color:var(--ink);font-size:0.94rem;">“${r.text}”</p>
+          <div style="font-size:0.84rem;">
+            <strong>${r.name}</strong>
+            <span style="color:var(--muted);display:block;">${r.role} • Google Maps</span>
+          </div>
+        </article>
+      `).join('');
     }
 
     document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+      btn.addEventListener('click', () => renderLang(btn.dataset.lang));
     });
 
-    const form = document.getElementById('appointForm');
+    // Before/After Slider Interaction
+    const slider = document.getElementById('smileSlider');
+    const afterWrap = document.getElementById('afterWrap');
+    const compareLine = document.getElementById('compareLine');
+    const compareKnob = document.getElementById('compareKnob');
+    const updateSlider = () => {
+      const val = Number(slider.value);
+      afterWrap.style.clipPath = `inset(0 0 0 ${val}%)`;
+      compareLine.style.left = `${val}%`;
+      compareKnob.style.left = `${val}%`;
+    };
+    slider.addEventListener('input', updateSlider);
+    updateSlider();
+
+    // WhatsApp Booking Form
+    const form = document.getElementById('bookingForm');
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!form.checkValidity()) {
@@ -606,15 +1194,15 @@
         form.querySelector(':invalid')?.focus();
         return;
       }
-      const name = document.getElementById('patName').value.trim();
-      const phone = document.getElementById('patPhone').value.trim();
-      const svc = document.getElementById('patService').value;
-      const time = document.getElementById('patTime').value.trim();
-      const msg = encodeURIComponent(`سڵاو کلینیکی ددانی نیما 🦷\nداواکاری حجزکردنی نۆرە:\n- ناو: ${name}\n- مۆبایل: ${phone}\n- چارەسەر: ${svc}\n- کاتی داواکراو: ${time}`);
-      window.open(`https://wa.me/9647506377337?text=${msg}`, '_blank', 'noopener');
+      const name = document.getElementById('fName').value.trim();
+      const phone = document.getElementById('fPhone').value.trim();
+      const svc = document.getElementById('fService').value;
+      const dt = document.getElementById('fDate').value.trim();
+      const text = encodeURIComponent(`سڵاو کلینیکی ددانی نیما\nداواکاری حجزکردنی نۆرە:\n• ناو: ${name}\n• مۆبایل: ${phone}\n• چارەسەر: ${svc}\n• کاتی داواکراو: ${dt}`);
+      window.open(`https://wa.me/9647506377337?text=${text}`, '_blank', 'noopener');
     });
 
-    setLanguage('ckb');
+    renderLang('ckb');
   </script>
 </body>
 </html>
